@@ -13,3 +13,7 @@ def list_entries(entries, limit=None):
     max_size = settings["max_batch_size"]
     effective_limit = max_size if limit is None else min(limit, max_size)
     return list(entries)[:effective_limit]
+
+
+def get_default_currency():
+    return load_settings()["default_currency"]
