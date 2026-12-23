@@ -8,6 +8,10 @@ def load_settings():
     return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
 
 
+def get_request_timeout():
+    return load_settings()["request_timeout_seconds"]
+
+
 def list_entries(entries, limit=None):
     settings = load_settings()
     max_size = settings["max_batch_size"]
